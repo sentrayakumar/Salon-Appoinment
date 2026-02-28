@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon | Complete Layout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-burgundy: #3d1c27;
+            --accent-pink: #e91e63;
+            --modal-pink: #fca5c2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-burgundy); color: white; line-height: 1.6; }
+
+        /* --- Header --- */
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 0 8%; height: 80px; background-color: var(--bg-burgundy); 
+        }
+        .logo { color: var(--accent-pink); font-weight: bold; font-size: 1.2rem; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin: 0 15px; }
+        nav ul li a { color: white; text-decoration: none; opacity: 0.8; font-size: 14px; }
+        .login-btn { background: var(--accent-pink); color: white; padding: 10px 30px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; }
+
+        /* --- Hero --- */
+        .hero { 
+            height: 450px; 
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://media.istockphoto.com/id/1423513079/photo/luxury-hairdressing-and-beauty-salon-interior-with-chairs-mirrors-and-spotlights.jpg?s=2048x2048&w=is&k=20&c=VhTIF8WAJFJkr2QzI8K3PIf0yWVuDoxLbe1CcBsTuBk=');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .hero h1 { font-size: 38px; max-width: 700px; margin-bottom: 15px; }
+        .hero-btns { display: flex; gap: 12px; }
+        .btn-pink { background: var(--accent-pink); color: white; border: none; padding: 12px 30px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-white { background: white; color: var(--bg-burgundy); border: none; padding: 12px 30px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+
+        /* --- Common Sections --- */
+        .section-label { padding: 40px 8% 15px; font-size: 18px; font-weight: 600; }
+        .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 8% 40px; }
+        .service-card img { width: 100%; height: 180px; border-radius: 12px; object-fit: cover; }
+        .service-card p { margin-top: 10px; font-size: 14px; text-align: center; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; padding: 0 8% 40px; }
+        .feature-box { background: white; color: #333; padding: 25px; border-radius: 12px; }
+        .feature-box i { color: #888; margin-bottom: 15px; font-size: 18px; }
+
+        .testimonial-card { background: white; color: #333; padding: 30px; border-radius: 12px; margin: 0 8% 40px; }
+        .user-info { display: flex; align-items: center; margin-bottom: 15px; }
+        .user-info img { width: 45px; height: 45px; border-radius: 50%; margin-right: 15px; }
+
+
+        .appointment-cta {
+            text-align: center;
+            padding: 60px 8%;
+            background-color: var(--bg-burgundy);
+        }
+        .appointment-cta h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .appointment-cta p {
+            font-size: 14px;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        .appointment-cta-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .btn-appointment-pink {
+            background-color: var(--accent-pink);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-appointment-white {
+            background-color: white;
+            color: var(--bg-burgundy);
+            padding: 12px 25px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* --- Footer --- */
+        footer { background: #131313; padding: 60px 8% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .footer-col h4 { margin-bottom: 15px; font-size: 14px; }
+        .footer-col p { font-size: 12px; color: #888; margin-bottom: 8px; }
+        .copyright { text-align: center; font-size: 11px; color: #444; margin-top: 40px; border-top: 1px solid #222; padding-top: 20px; }
+
+        /* --- Login Modal --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+            display: none; justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-box {
+            background-color: var(--modal-pink); width: 440px; padding: 45px 35px; border-radius: 20px;
+            text-align: center; color: #311b22; position: relative;
+        }
+        .modal-input { width: 100%; padding: 14px; border: 1px solid rgba(0,0,0,0.1); border-radius: 10px; background: rgba(255,255,255,0.4); margin-bottom: 20px; outline: none; }
+        .continue-btn { width: 100%; background: var(--accent-pink); color: white; padding: 15px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 22px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌸 Luxe Salon</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="Membership.html">Membership</a></li>
+            </ul>
+        </nav>
+        <button class="login-btn" id="openLogin">Login</button>
+    </header>
+
+    <section class="hero">
+        <h1>Book Your Perfect Salon Appointment</h1>
+        <div class="hero-btns">
+            <button class="btn-pink">Book Appointment</button>
+            <button class="btn-white">Get Membership</button>
+        </div>
+    </section>
+
+    <div class="section-label">Our Services</div>
+    <div class="services-grid">
+        <div class="service-card"><img src="https://images.unsplash.com/photo-1732314287829-f1da598a5b77?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hair"><p>Hair</p></div>
+        <div class="service-card"><img src="https://images.unsplash.com/photo-1664549760971-8c0b7920a291?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Facial"><p>Facial</p></div>
+        <div class="service-card"><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Spa"><p>Spa</p></div>
+        <div class="service-card"><img src="https://media.istockphoto.com/id/2170150699/photo/bridal-makeup-of-an-indian-woman.jpg?s=2048x2048&w=is&k=20&c=rCvO34BUiEgmCHrP-a0hxwLI0d6vTv3-N6hgIyEuENc=" alt="Makeup"><p>Makeup</p></div>
+    </div>
+
+    <div class="section-label">Why Choose Us</div>
+    <div class="features-grid">
+        <div class="feature-box"><i class="fas fa-scissors"></i><h3>Expert Stylists</h3></div>
+        <div class="feature-box"><i class="fas fa-tag"></i><h3>Affordable Pricing</h3></div>
+        <div class="feature-box"><i class="fas fa-shield-virus"></i><h3>Hygienic</h3></div>
+        <div class="feature-box"><i class="fas fa-calendar-alt"></i><h3>Easy Booking</h3></div>
+    </div>
+
+    <div class="section-label">Testimonials</div>
+    <div class="testimonial-card">
+        <div class="user-info">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User">
+            <div><strong>Sophia Bennett</strong></div>
+        </div>
+        <p>I had an amazing experience at Luxe Salon! The staff was incredibly friendly and professional.</p>
+    </div>
+
+    <section class="appointment-cta">
+        <h2>Book Your Perfect Salon Appointment</h2>
+        <p>Experience the ultimate in beauty and relaxation with our expert team and luxurious treatments.</p>
+        <div class="appointment-cta-btns">
+            <button class="btn-appointment-pink">Book Appointment</button>
+            <button class="btn-appointment-white">Get Membership</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col"><div class="logo">🌸 Luxe Salon</div></div>
+            <div class="footer-col"><h4>Terms & Policies</h4><p>Privacy Policy</p></div>
+            <div class="footer-col"><h4>Home</h4><p>Service</p></div>
+            <div class="footer-col"><h4>Contact</h4><p>agencycr@gmail.com</p></div>
+        </div>
+        <div class="copyright">Copyright Luxe Salon 2022. All rights reserved.</div>
+    </footer>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <span class="close-btn" id="closeLogin">&times;</span>
+            <h2>Login or Sign Up</h2>
+            <input type="text" class="modal-input" placeholder="Enter Email or Phone Number">
+            <button class="continue-btn">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        const overlay = document.getElementById('modalOverlay');
+        document.getElementById('openLogin').onclick = () => { overlay.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+        document.getElementById('closeLogin').onclick = () => { overlay.style.display = 'none'; document.body.style.overflow = 'auto'; }
+        window.onclick = (e) => { if (e.target == overlay) { overlay.style.display = 'none'; document.body.style.overflow = 'auto'; } }
+    </script>
+</body>
+</html>

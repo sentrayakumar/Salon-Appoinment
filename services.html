@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon | Services Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-burgundy: #3d1c27; /* லே அவுட்டில் உள்ள அதே மெரூன் நிறம் */
+            --accent-pink: #e91e63;
+            --modal-pink: #fca5c2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-burgundy); color: white; line-height: 1.6; }
+
+        /* --- Header (முன் இருந்தது போலவே) --- */
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 0 8%; height: 80px; background-color: var(--bg-burgundy); 
+        }
+        .logo { color: var(--accent-pink); font-weight: bold; font-size: 1.2rem; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin: 0 15px; }
+        nav ul li a { color: white; text-decoration: none; opacity: 0.8; font-size: 14px; }
+        nav ul li a.active { color: var(--accent-pink); opacity: 1; border-bottom: 2px solid var(--accent-pink); }
+        .user-profile img { width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--accent-pink); }
+
+        /* --- Sections Titles --- */
+        .section-label { padding: 40px 8% 15px; font-size: 18px; font-weight: 600; }
+
+        /* --- General Grid Style --- */
+        .grid-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 8% 40px; }
+        .grid-container img { width: 100%; border-radius: 12px; object-fit: cover; }
+        .grid-container p { font-size: 14px; margin-top: 10px; }
+
+        /* --- Featured Stylists --- */
+        .stylist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 0 8% 40px; text-align: center; }
+        .stylist-card img { width: 120px; height: 120px; border-radius: 50%; margin-bottom: 15px; border: 2px solid rgba(255,255,255,0.1); }
+        .stylist-card h3 { font-size: 16px; margin-bottom: 5px; }
+        .stylist-card p { font-size: 12px; color: #bbb; }
+
+        /* --- Skin Care Services --- */
+        .skin-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; padding: 0 8% 40px; }
+        .skin-card { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; }
+        .skin-card img { width: 100%; height: 100px; border-radius: 8px; margin-bottom: 10px; }
+        .skin-card h4 { font-size: 14px; margin-bottom: 5px; color: var(--accent-pink); }
+        .skin-card p { font-size: 11px; color: #ccc; }
+
+        /* --- Makeup Artists --- */
+        .makeup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 0 8% 40px; }
+        .makeup-card img { width: 100%; height: 200px; border-radius: 15px; margin-bottom: 10px; }
+
+        /* --- Bottom CTA (முன் இருந்தது போலவே) --- */
+        .bottom-cta { text-align: center; padding: 60px 8%; border-top: 1px solid rgba(255,255,255,0.1); }
+        .bottom-cta h1 { font-size: 32px; margin-bottom: 20px; }
+        .cta-btns { display: flex; justify-content: center; gap: 15px; }
+        .btn-pink { background: var(--accent-pink); color: white; border: none; padding: 12px 30px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-white { background: white; color: var(--bg-burgundy); border: none; padding: 12px 30px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+        /* --- Footer (முன் இருந்தது போலவே) --- */
+        footer { background: #131313; padding: 60px 8% 20px; margin-top: 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .footer-col h4 { margin-bottom: 15px; font-size: 14px; }
+        .footer-col p { font-size: 12px; color: #888; margin-bottom: 8px; }
+        .socials { display: flex; gap: 15px; margin-top: 10px; }
+        .socials i { color: #888; font-size: 16px; }
+        .copyright { text-align: center; font-size: 11px; color: #444; margin-top: 40px; border-top: 1px solid #222; padding-top: 20px; }
+
+        /* --- Login Modal --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+            display: none; justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-box {
+            background-color: var(--modal-pink);
+            width: 440px; padding: 45px 35px; border-radius: 20px;
+            text-align: center; color: #311b22; position: relative;
+        }
+        .modal-box h2 { font-family: 'Playfair Display', serif; font-size: 28px; font-style: italic; margin-bottom: 10px; }
+        .modal-input { width: 100%; padding: 14px; border: 1px solid rgba(0,0,0,0.1); border-radius: 10px; background: rgba(255,255,255,0.4); margin-bottom: 20px; outline: none; }
+        .continue-btn { width: 100%; background: var(--accent-pink); color: white; padding: 15px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 22px; cursor: pointer; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .grid-container, .stylist-grid, .skin-grid, .makeup-grid, .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌸 Luxe Salon</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#" class="active">Services</a></li>
+                <li><a href="Membership.html">Membership</a></li>
+            </ul>
+        </nav>
+        <div class="user-profile" id="openLogin">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User">
+        </div>
+    </header>
+
+    <div class="section-label">Our Services</div>
+    <div class="grid-container">
+        <div class="card"><img src="https://images.unsplash.com/photo-1732314287829-f1da598a5b77?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hair"><p>Hair</p></div>
+        <div class="card"><img src="https://plus.unsplash.com/premium_photo-1663011276992-6e52adb20dd3?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Facial"><p>Facial</p></div>
+        <div class="card"><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Spa"><p>Spa</p></div>
+        <div class="card"><img src="https://media.istockphoto.com/id/2170150699/photo/bridal-makeup-of-an-indian-woman.jpg?s=2048x2048&w=is&k=20&c=rCvO34BUiEgmCHrP-a0hxwLI0d6vTv3-N6hgIyEuENc=" alt="Makeup"><p>Makeup</p></div>
+    </div>
+
+    <div class="section-label">Featured Stylists</div>
+    <div class="stylist-grid">
+        <div class="stylist-card">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Stylist">
+            <h3>Sophia Bennett</h3>
+            <p>Specializes in women's hair styling</p>
+        </div>
+        <div class="stylist-card">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Stylist">
+            <h3>Ethan Carter</h3>
+            <p>Expert in men's grooming and beard</p>
+        </div>
+        <div class="stylist-card">
+            <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="Stylist">
+            <h3>Olivia Harper</h3>
+            <p>Coloring and treatment specialist</p>
+        </div>
+    </div>
+
+    <div class="section-label">Popular Hairstyles</div>
+    <div class="grid-container">
+        <div class="card"><img src="https://plus.unsplash.com/premium_photo-1742275412467-eaf145794b90?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Bob Cut"><p>Bob Cut</p></div>
+        <div class="card"><img src="https://images.unsplash.com/photo-1661818302487-467621dd1c19?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Layered Hair"><p>Layered Hair</p></div>
+        <div class="card"><img src="https://plus.unsplash.com/premium_photo-1750347344616-70988487c0da?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Pixie Cut"><p>Pixie Cut</p></div>
+    </div>
+
+    <div class="section-label">Skin Care Services</div>
+    <div class="skin-grid">
+        <div class="skin-card">
+            <img src="https://images.unsplash.com/photo-1670201203150-bf8771401590?q=80&w=730&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Facial">
+            <h4>Facial</h4>
+            <p>Deep cleansing and hydration for a radiant skin.</p>
+        </div>
+        <div class="skin-card">
+            <img src="https://images.unsplash.com/photo-1728949202468-c37fdbd76856?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Clean-Up">
+            <h4>Clean-Up</h4>
+            <p>Quick and effective cleansing to revitalize your skin.</p>
+        </div>
+        <div class="skin-card">
+            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=200&q=80" alt="Acne">
+            <h4>Acne Treatment</h4>
+            <p>Targeted treatments to help clear and prevent breakouts.</p>
+        </div>
+        <div class="skin-card">
+            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=200&q=80" alt="Aging">
+            <h4>Anti-Aging</h4>
+            <p>Specialized treatments to reduce wrinkles and fine lines.</p>
+        </div>
+        <div class="skin-card">
+            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=200&q=80" alt="Brightening">
+            <h4>Skin Brightening</h4>
+            <p>Enhance your skin's natural radiance and tone.</p>
+        </div>
+    </div>
+
+    <div class="section-label">Meet Our Makeup Artists</div>
+    <div class="makeup-grid">
+        <div class="makeup-card"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=400&q=80" alt="Artist"><p>Sophia Bennett (4.9/120 reviews)</p></div>
+        <div class="makeup-card"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=400&q=80" alt="Artist"><p>Olivia Carter (4.8/95 reviews)</p></div>
+        <div class="makeup-card"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=400&q=80" alt="Artist"><p>Isabella Reyes (4.7/110 reviews)</p></div>
+    </div>
+
+    <section class="bottom-cta">
+        <h1>Book Your Perfect Salon Appointment</h1>
+        <div class="cta-btns">
+            <button class="btn-pink">Book Appointment</button>
+            <button class="btn-white">Get Membership</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 10px;">🌸 Luxe Salon</div>
+                <div class="socials">
+                    <i class="fab fa-facebook"></i> <i class="fab fa-instagram"></i> <i class="fab fa-twitter"></i> <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Terms & Policies</h4>
+                <p>Terms of Service</p> <p>Privacy Policy</p>
+            </div>
+            <div class="footer-col">
+                <h4>Home</h4>
+                <p>Service</p> <p>Membership</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>(+234) 8089466435</p> <p>agencycr@gmail.com</p>
+            </div>
+        </div>
+        <div class="copyright">Copyright Luxe Salon 2022. All rights reserved.</div>
+    </footer>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <span class="close-btn" id="closeLogin">&times;</span>
+            <span style="color:var(--accent-pink); font-size:11px; font-weight:bold; margin-bottom:10px; display:block;">🌸 Luxe Salon</span>
+            <h2>World's Last minute Orders</h2>
+            <p>Login or Sign Up</p>
+            <input type="text" class="modal-input" placeholder="Enter Email or Phone Number">
+            <button class="continue-btn">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        const overlay = document.getElementById('modalOverlay');
+        // மெனு பாரில் உள்ள ப்ரொபைல் படத்தை அழுத்தினால் லாகின் பாப்-அப் வரும்
+        document.getElementById('openLogin').onclick = () => { overlay.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+        document.getElementById('closeLogin').onclick = () => { overlay.style.display = 'none'; document.body.style.overflow = 'auto'; }
+    </script>
+</body>
+</html>

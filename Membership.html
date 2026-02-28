@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon | Membership Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-burgundy: #3d1c27;
+            --accent-pink: #e91e63;
+            --modal-pink: #fca5c2;
+            --card-dark: #2d141c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-burgundy); color: white; line-height: 1.6; }
+
+        /* --- Header --- */
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 0 8%; height: 80px; background-color: var(--bg-burgundy); 
+        }
+        .logo { color: var(--accent-pink); font-weight: bold; font-size: 1.2rem; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin: 0 15px; }
+        nav ul li a { color: white; text-decoration: none; opacity: 0.8; font-size: 14px; }
+        .user-profile img { width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--accent-pink); }
+
+        /* --- Membership Hero --- */
+        .membership-hero {
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            padding: 0 20px;
+        }
+        .membership-hero h1 { font-size: 36px; margin-bottom: 10px; }
+        .membership-hero p { max-width: 600px; font-size: 14px; margin-bottom: 20px; opacity: 0.9; }
+        .join-btn-top { background: var(--accent-pink); color: white; border: none; padding: 12px 25px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+        /* --- Section Labels --- */
+        .section-label { padding: 40px 8% 20px; font-size: 18px; font-weight: 600; }
+
+        /* --- Plans --- */
+        .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; padding: 0 8% 40px; }
+        .plan-card { background: var(--card-dark); border: 1px solid rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; text-align: center; position: relative; }
+        .plan-card.popular { border-color: #4caf50; }
+        .plan-card .price { font-size: 32px; font-weight: bold; margin: 10px 0; }
+        .select-plan { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.3); padding: 10px 0; width: 100%; border-radius: 5px; margin: 15px 0; cursor: pointer; }
+        .plan-features { text-align: left; list-style: none; font-size: 12px; }
+        .plan-features li { margin-bottom: 8px; }
+        .plan-features li i { color: #4caf50; margin-right: 8px; }
+
+        /* --- Comparison Table --- */
+        .comparison-table { width: 84%; margin: 0 8% 40px; border-collapse: collapse; background: var(--card-dark); border-radius: 10px; overflow: hidden; }
+        .comparison-table th { background: var(--accent-pink); padding: 15px; text-align: left; font-size: 13px; }
+        .comparison-table td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 12px; color: #ccc; }
+
+        /* --- How Membership Works (புதிதாக சேர்க்கப்பட்டது) --- */
+        .how-it-works { padding: 0 8% 40px; }
+        .step-item { display: flex; align-items: flex-start; margin-bottom: 20px; }
+        .step-icon { background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; color: var(--accent-pink); }
+        .step-text h4 { font-size: 14px; margin-bottom: 5px; }
+        .step-text p { font-size: 12px; color: #888; }
+
+        /* --- FAQ --- */
+        .faq-item { border: 1px solid rgba(255,255,255,0.2); margin: 0 8% 10px; border-radius: 5px; }
+        .faq-q { padding: 15px; cursor: pointer; font-size: 14px; display: flex; justify-content: space-between; }
+
+        /* --- Member Testimonials (புதிதாக சேர்க்கப்பட்டது) --- */
+        .member-testimonials { padding: 40px 8%; }
+        .testimonial-item { background: rgba(255,255,255,0.03); padding: 25px; border-radius: 12px; margin-bottom: 20px; }
+        .t-user { font-weight: bold; font-size: 14px; color: var(--accent-pink); }
+        .stars { color: var(--accent-pink); font-size: 12px; margin: 5px 0; }
+        .t-text { font-size: 13px; font-style: italic; color: #ccc; }
+
+        /* --- Footer --- */
+        footer { background: #131313; padding: 60px 8% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .footer-col p { font-size: 12px; color: #888; margin-bottom: 8px; }
+        .copyright { text-align: center; font-size: 11px; color: #444; border-top: 1px solid #222; padding-top: 20px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌸 Luxe Salon</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="#" style="color:var(--accent-pink)">Membership</a></li>
+            </ul>
+        </nav>
+        <div class="user-profile"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User"></div>
+    </header>
+
+    <section class="membership-hero">
+        <h1>Become a Salon Member & Save More</h1>
+        <p>Unlock exclusive benefits, significant discounts on all services, and priority booking.</p>
+        <button class="join-btn-top">Join Membership</button>
+    </section>
+
+    <div class="section-label">Membership Plans</div>
+    <div class="plans-grid">
+        <div class="plan-card"><h3>Silver Plan</h3><div class="price">$49<span>/mo</span></div><button class="select-plan">Select Plan</button>
+            <ul class="plan-features"><li><i class="fas fa-check"></i> 10% off services</li></ul>
+        </div>
+        <div class="plan-card popular"><h3>Gold Plan</h3><div class="price">$129<span>/quarter</span></div><button class="select-plan" style="background:var(--accent-pink)">Select Plan</button>
+            <ul class="plan-features"><li><i class="fas fa-check"></i> 15% off services</li></ul>
+        </div>
+        <div class="plan-card"><h3>Platinum Plan</h3><div class="price">$399<span>/year</span></div><button class="select-plan">Select Plan</button>
+            <ul class="plan-features"><li><i class="fas fa-check"></i> 20% off services</li></ul>
+        </div>
+    </div>
+
+    <div class="section-label">Plan Comparison</div>
+    <table class="comparison-table">
+        <tr><th>Benefit</th><th>Silver</th><th>Gold</th><th>Platinum</th></tr>
+        <tr><td>Discount</td><td>10%</td><td>15%</td><td>20%</td></tr>
+        <tr><td>Priority</td><td>Included</td><td>Included</td><td>Included</td></tr>
+    </table>
+
+    <div class="section-label">How Membership Works</div>
+    <div class="how-it-works">
+        <div class="step-item"><div class="step-icon"><i class="fas fa-search"></i></div>
+            <div class="step-text"><h4>Choose Your Plan</h4><p>Select the plan that best suits your needs.</p></div>
+        </div>
+        <div class="step-item"><div class="step-icon"><i class="fas fa-credit-card"></i></div>
+            <div class="step-text"><h4>Pay</h4><p>Complete the payment process.</p></div>
+        </div>
+        <div class="step-item"><div class="step-icon"><i class="fas fa-smile"></i></div>
+            <div class="step-text"><h4>Enjoy Benefits</h4><p>Start enjoying exclusive discounts.</p></div>
+        </div>
+    </div>
+
+    <div class="section-label">Frequently Asked Questions</div>
+    <div class="faq-item"><div class="faq-q">How long is it valid? <i class="fas fa-chevron-down"></i></div></div>
+
+    <div class="section-label">Member Testimonials</div>
+    <div class="member-testimonials">
+        <div class="testimonial-item">
+            <span class="t-user">Sophia Bennett</span>
+            <div class="stars">★★★★★</div>
+            <p class="t-text">"I love my Silver Plan! The discounts are fantastic."</p>
+        </div>
+        <div class="testimonial-item">
+            <span class="t-user">Olivia Carter</span>
+            <div class="stars">★★★★★</div>
+            <p class="t-text">"The Gold Plan is perfect for me. The free add-ons are a great bonus."</p>
+        </div>
+    </div>
+
+    <div style="text-align:center; padding: 40px;"><button style="background:white; color:black; padding:15px 40px; border-radius:5px; font-weight:bold; cursor:pointer;">Get Membership</button></div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col"><div class="logo">🌸 Luxe Salon</div></div>
+            <div class="footer-col"><h4>Terms</h4><p>Privacy Policy</p></div>
+            <div class="footer-col"><h4>Home</h4><p>Service</p></div>
+            <div class="footer-col"><h4>Contact</h4><p>agencycr@gmail.com</p></div>
+        </div>
+        <div class="copyright">Copyright Luxe Salon 2022. All rights reserved.</div>
+    </footer>
+
+</body>
+</html>
